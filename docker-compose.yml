@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    container_name: travel-backend-container
+    build: .
+    ports:
+      - "8080:8081"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/travel-management-db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: adminpassword
+    volumes:
+      - backend-logs:/app/logs
+
+  mysql:
+    container_name: travel-mysql-db
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: travel-management-db
+      MYSQL_ROOT_PASSWORD: adminpassword
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:
+  backend-logs:
